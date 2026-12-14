@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111114"><title>Disco Hellfest</title>
+<style>
+:root{--bg:#111114;--panel:#1c1c22;--panel2:#25252d;--txt:#f5f5f6;--muted:#a5a5b0;--line:#34343e;--accent:#f04b36}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px 17px 15px;background:linear-gradient(140deg,#281b1b,#15151a 65%);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+h1{font-size:27px;letter-spacing:1px;margin:0;font-weight:900}header p{margin:3px 0 15px;color:var(--muted);font-size:11px;letter-spacing:2px}
+.stats{display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px}.track{height:8px;border-radius:20px;background:#383840;overflow:hidden}.fill{height:100%;width:0;background:#16a36a;transition:width .2s}
+main{max-width:760px;margin:auto;padding:14px 13px 50px}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+select,input{width:100%;background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit;min-width:0}
+input{grid-column:1/-1}
+.legend{display:flex;gap:9px;flex-wrap:wrap;background:var(--panel);padding:11px;border-radius:12px;margin:12px 0 16px}
+.legend span{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.dot{width:11px;height:11px;border-radius:50%;display:inline-block}
+.daytitle{font-size:19px;font-weight:850;margin:24px 0 9px}
+.scene{background:var(--panel);border:1px solid var(--line);border-radius:13px;margin:9px 0;overflow:hidden}
+.scene h3{margin:0;padding:12px 13px;background:var(--panel2);font-size:12px;letter-spacing:1.3px;color:#e7e7ec}
+.band{display:flex;align-items:center;gap:10px;padding:11px 12px;border-top:1px solid #303039;min-height:48px}
+.band input[type=checkbox]{width:19px;height:19px;accent-color:#16a36a;flex:none;margin:0}
+.name{flex:1;font-weight:600;font-size:14px;overflow-wrap:anywhere}
+.name.done{color:#85858f}
+.edit-name{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:7px;padding:5px 7px;font-size:12px;cursor:pointer;flex:none}
+.colors{display:flex;gap:5px;flex:none}
+.color{width:22px;height:22px;border-radius:50%;border:2px solid transparent;padding:0;opacity:.48;cursor:pointer}
+.color.active{opacity:1;border-color:#fff;box-shadow:0 0 0 1px #111}
+.c-blue{background:#2878e8}.c-green{background:#20a464}.c-orange{background:#f18a2b}.c-red{background:#d94747}
+.empty{text-align:center;color:var(--muted);padding:28px}
+footer{color:var(--muted);font-size:11px;text-align:center;padding:20px 10px}
+button.reset{background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:9px;padding:8px 11px;margin-top:12px}
+
+.addbox{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px;margin:14px 0}
+.addbox h2{font-size:15px;margin:0 0 10px}.addgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.addgrid input{grid-column:1/-1}.addbtn{background:var(--accent);border:0;color:white;border-radius:10px;padding:11px 14px;font-weight:800;width:100%;margin-top:8px}
+@media(min-width:620px){main{padding:20px}.filters{grid-template-columns:1fr 1fr 1fr}.filters input{grid-column:auto}}
+</style></head><body>
+<header><h1>🤘 DISCO HELLFEST</h1><p>TON CARNET D'ÉCOUTE • ÉDITION 2027</p>
+<div class="stats"><strong id="progress">0 / 0 écoutés</strong><span id="percent">0 %</span></div><div class="track"><div class="fill" id="fill"></div></div></header>
+<main><div class="filters">
+<select id="day"><option value="">Toutes les journées</option></select>
+<select id="scene"><option value="">Toutes les scènes</option></select>
+<select id="status"><option value="all">Tous les groupes</option><option value="todo">À écouter</option><option value="done">Écoutés</option></select>
+<input id="search" type="search" placeholder="🔎 Rechercher un groupe…">
+</div>
+
+<section class="addbox">
+<h2>＋ Ajouter un groupe manuellement</h2>
+<div class="addgrid">
+<input id="newBand" type="text" maxlength="70" placeholder="Nom du groupe">
+<select id="newDay"></select>
+<select id="newScene"></select>
+</div>
+<button class="addbtn" id="addBand">Ajouter à ma liste</button>
+</section>
+
+<div class="legend">
+<span><i class="dot c-blue"></i> J'adore</span><span><i class="dot c-green"></i> J'aime bien</span><span><i class="dot c-orange"></i> Sympa</span><span><i class="dot c-red"></i> Je n'aime pas</span>
+</div><div id="list"></div>
+<button class="reset" id="reset">Réinitialiser toutes mes coches et couleurs</button>
+<footer>Les coches et les couleurs sont sauvegardées automatiquement sur cet appareil.</footer></main>
+<script>
+const FESTIVAL_DATA = [{"day": "Jeudi 17 juin", "scenes": [{"name": "MAINSTAGE 1", "bands": ["BILLY TALENT", "THE INTERRUPTERS"]}, {"name": "MAINSTAGE 2", "bands": ["BRITISH LION", "GYASI"]}, {"name": "WARZONE", "bands": ["SHOWING TEETH", "HO99O9", "FRENZEE"]}, {"name": "RIOT", "bands": ["GBH", "DISCHARGE", "SKINHEAD"]}, {"name": "VALLEY", "bands": ["DINOSAUR JR.", "FRANKIE AND THE WITCH FINGERS", "FOMIES"]}, {"name": "ABYSS", "bands": ["CASPIAN", "WE LOST THE SEA", "LOST IN KYIV"]}, {"name": "ALTAR", "bands": ["SINISTER 90", "NUNSLAUGHTER", "JUNGLE ROT"]}, {"name": "FORGE", "bands": ["METAL CHURCH", "ARMORED SAINT", "VINDICTA"]}, {"name": "TEMPLE", "bands": ["VED BUENS ENDE", "SIGH", "RUÏM"]}, {"name": "CRYPT", "bands": ["MOONSPELL", "CORPUS DELICTI", "ZETRA"]}]}, {"day": "Vendredi 18 juin", "scenes": [{"name": "MAINSTAGE 1", "bands": ["I PREVAIL", "DAYSEEKER", "FROM ASHES TO NEW", "STATIC DRESS", "ASAVA"]}, {"name": "MAINSTAGE 2", "bands": ["GHOSTEMANE", "STATIC-X", "DAUGHTRY", "CAGE FIGHT", "CENOBIA", "KANINE"]}, {"name": "WARZONE", "bands": ["MADBALL", "WARZONE", "MURPHY'S LAW", "SHUTDOWN", "KRIMEWATCH", "HEADBUSSA"]}, {"name": "RIOT", "bands": ["BURNING HEADS", "ANGEL DU$T", "H2O", "THE PARADOX", "DIRTY FONZY", "CONDKOI", "MERVILLE"]}, {"name": "VALLEY", "bands": ["ME AND THAT MAN", "MONKEYS ON MARS", "NEBULA", "DOOL", "7 WEEKS", "MOUNDRAG", "DAMANTRA"]}, {"name": "ABYSS", "bands": ["YOB", "MONOLORD", "THE BARBARIANS OF CALIFORNIA", "FAILURE", "DOODSESKADER", "ALIAS", "VERDUN"]}, {"name": "ALTAR", "bands": ["PIG DESTROYER", "EXHUMED", "NEKROGOBLIKON", "PARTY CANNON", "EXTERMINATION DISMEMBERMENT", "BRUTAL SPHINCTER", "EXCREMENTORY GRINDFUCKERS"]}, {"name": "FORGE", "bands": ["FORBIDDEN", "GWAR", "VIO-LENCE", "HEART ATTACK", "WITCHES", "VOID", "ANTHARES"]}, {"name": "TEMPLE", "bands": ["DARTAGNAN", "FINNTROLL", "MIRACLE OF SOUND", "IN THE WOODS…", "FINSTERFORST", "NEMUER", "RAVN"]}, {"name": "CRYPT", "bands": ["DER WEG EINER FREIHEIT", "HARAKIRI FOR THE SKY", "MÚR", "ELLENDE", "ENISUM", "DECLINE OF THE I", "ÆTHERIA CONSCIENTIA"]}]}, {"day": "Samedi 19 juin", "scenes": [{"name": "MAINSTAGE 1", "bands": ["PRIMUS", "SEVENDUST", "BASEMENT", "GIDEON", "VIOLENT VIRA", "IMPARFAIT"]}, {"name": "MAINSTAGE 2", "bands": ["TOM MORELLO", "BLUE MEDUSA", "SANCTUARY", "DOGMA", "HIGH POWER"]}, {"name": "WARZONE", "bands": ["VERY SPECIAL GUEST", "COMEBACK KID", "TERROR", "CIV", "LOCKED SHUT", "XCOMM", "COBRA", "INITIATE"]}, {"name": "RIOT", "bands": ["HIGH VIS", "JEHNNY BETH", "GANS", "KNIVES", "COWBOY HUNTERS", "MANNEQUIN DEATH SQUAD", "SUPERSOBRE"]}, {"name": "VALLEY", "bands": ["EARTH", "KING BUFFALO", "BONGZILLA", "SASQUATCH", "HIPPIE DEATH CULT", "KOMODOR", "DOOM! NOO YELBEK"]}, {"name": "ABYSS", "bands": ["BORIS", "DÄLEK", "GATTA MORTA", "BLACK BREATH", "TRUCK VIOLENCE", "QUEEN(ARES)", "CLEGANE"]}, {"name": "ALTAR", "bands": ["INSOMNIUM", "DECESSUS", "AEPHANEMER", "MISANTHROPE", "BRYMIR", "NYKTOPHOBIA", "NARAKA"]}, {"name": "FORGE", "bands": ["CRUCIFIED BARBARA", "GRAVE DIGGER", "INSIDIAS", "THE NIGHT ETERNAL", "LIV SIN", "THE VIRGOS", "DEADLY DUST"]}, {"name": "TEMPLE", "bands": ["CARPATHIAN FOREST", "MASTER'S HAMMER", "AUSTERE", "DARVAZA", "SVARTTJERN", "DÉPÉRIR", "GALIBOT"]}, {"name": "CRYPT", "bands": ["LORD OF THE LOST", "COMBICHRIST", "LEBANON HANOVER", "HORSKH", "SILVER DUST", "YOUR INLAND EMPIRE", "DIVINE SHADE"]}]}, {"day": "Dimanche 20 juin", "scenes": [{"name": "MAINSTAGE 1", "bands": ["RISE OF THE NORTHSTAR", "NOVELISTS", "LOUDBLAST", "TSS", "SPLEEN"]}, {"name": "MAINSTAGE 2", "bands": ["GRANDSON", "HIGHLY SUSPECT", "HOT MILK", "DEATHBYROMY", "THE DARK.FM"]}, {"name": "WARZONE", "bands": ["WALLS OF JERICHO", "SUNAMI", "BIG ASS TRUCK I.E.", "FUMING MOUTH", "BABE HAVEN", "CROWQUILL"]}, {"name": "RIOT", "bands": ["LES SHERIFF", "LA RUDA", "STINKY TOYS", "KRAV BOCA", "PRISONNIER DU TEMPS", "CROVERCOPS"]}, {"name": "VALLEY", "bands": ["JOHN GARCIA", "MESSA", "BLACKWATER HOLYLIGHT", "WITCHTHROAT SERPENT", "JACK AND THE BEARDED FISHERMEN", "WITCHORIOUS"]}, {"name": "ABYSS", "bands": ["EMMA RUTH RUNDLE", "OATHBREAKER", "A.A. WILLIAMS", "EARTH TONGUE", "SARĀB", "WITCH FEVER"]}, {"name": "ALTAR", "bands": ["INCANTATION", "CRYPTOPSY", "VITRIOL", "CELESTIAL SANCTUARY", "ANTICHRIST SIEGE MACHINE", "TANORK"]}, {"name": "FORGE", "bands": ["DESTRUCTION", "CARNIVORE A.D.", "HELLRIPPER", "INHUMAN NATURE", "DEVASTATOR", "LOMOR"]}, {"name": "TEMPLE", "bands": ["MELECHESH", "SETH", "FROM THE VASTLAND", "MALPHAS", "BAPHY", "LES BÂTARDS DU ROI"]}, {"name": "CRYPT", "bands": ["SWALLOW THE SUN", "PLINI", "NOVEMBERS DOOM", "ABYSSIC", "NATURE MORTE", "MIDSUMMER BLAZE"]}]}];
+const COLORS=[["blue","J'adore"],["green","J'aime bien"],["orange","Sympa"],["red","Je n'aime pas"]];
+const STORE="discoHellfest2027_v1";
+const CUSTOM_STORE="discoHellfest2027_custom";
+let saved={};try{saved=JSON.parse(localStorage.getItem(STORE)||"{}")}catch(e){}
+const $=id=>document.getElementById(id);
+let customBands=[];try{customBands=JSON.parse(localStorage.getItem("discoHellfest2027_custom")||"[]")}catch(e){}
+let nameEdits={};try{nameEdits=JSON.parse(localStorage.getItem("discoHellfest2027_name_edits")||"{}")}catch(e){}
+const days=[...new Set(FESTIVAL_DATA.map(d=>d.day))],scenes=[...new Set(FESTIVAL_DATA.flatMap(d=>d.scenes.map(s=>s.name)))];
+function getBands(){const official=FESTIVAL_DATA.flatMap(d=>d.scenes.flatMap(s=>s.bands.map(baseName=>{const id=d.day+"|"+s.name+"|"+baseName;return {id,day:d.day,scene:s.name,baseName,name:nameEdits[id]||baseName,custom:false}})));return official.concat(customBands.map(b=>({...b,custom:true})))}
+function renameBand(id,oldName){const b=getBands().find(x=>x.id===id);if(!b)return;const next=prompt("Corriger le nom du groupe :",b.name);if(next===null)return;const clean=next.trim();if(!clean){alert("Le nom ne peut pas être vide.");return;}if(clean===b.name)return;if(b.custom){const item=customBands.find(x=>x.id===id);if(item)item.name=clean;localStorage.setItem(CUSTOM_STORE,JSON.stringify(customBands));}else{nameEdits[id]=clean;localStorage.setItem("discoHellfest2027_name_edits",JSON.stringify(nameEdits));}render();}
+let allBands=getBands();
+function getAllBands(){ return getBands(); }
+days.forEach(x=>{$("day").add(new Option(x,x));$("newDay").add(new Option(x,x))});
+scenes.forEach(x=>{$("scene").add(new Option(x,x));$("newScene").add(new Option(x,x))});
+function save(){localStorage.setItem(STORE,JSON.stringify(saved));renderStats()}
+function renderStats(){let bands=getAllBands();let done=bands.filter(b=>saved[b.id]?.done).length;$("progress").textContent=done+" / "+bands.length+" écoutés";$("percent").textContent=Math.round(bands.length ? done/bands.length*100 : 0)+" %";$("fill").style.width=(bands.length ? done/bands.length*100 : 0)+"%"}
+function render(){
+allBands=getBands();
+let day=$("day").value,scene=$("scene").value,status=$("status").value,q=$("search").value.trim().toLocaleLowerCase("fr");
+let out="",shown=0;
+const bands=getAllBands();
+FESTIVAL_DATA.forEach(d=>{if(day&&d.day!==day)return;let body="";
+d.scenes.forEach(s=>{if(scene&&s.name!==scene)return;let rows="";
+s.bands.forEach(baseName=>{let b=bands.find(x=>x.day===d.day&&x.scene===s.name&&x.baseName===baseName),name=b.name,v=saved[b.id]||{};if(q&&!name.toLocaleLowerCase("fr").includes(q))return;if(status==="done"&&!v.done)return;if(status==="todo"&&v.done)return;shown++;
+rows+=`<div class="band"><input type="checkbox" aria-label="Marquer ${name} comme écouté" data-check="${encodeURIComponent(b.id)}" ${v.done?"checked":""}><span class="name ${v.done?"done":""}">${name}</span><button class="edit-name" title="Corriger le nom" data-edit="${encodeURIComponent(b.id)}">✎</button><div class="colors">${COLORS.map(([c,label])=>`<button class="color c-${c} ${v.color===c?"active":""}" title="${label}" aria-label="${label}" data-color="${c}" data-id="${encodeURIComponent(b.id)}"></button>`).join("")}</div></div>`});
+if(rows)body+=`<section class="scene"><h3>${s.name}</h3>${rows}</section>`});
+// Les groupes ajoutés manuellement sont affichés dans leur journée et scène.
+const extras=customBands.filter(b=>b.day===d.day && (!scene||b.scene===scene));
+const extraScenes=[...new Set(extras.map(b=>b.scene))];
+extraScenes.forEach(sceneName=>{let rows="";extras.filter(b=>b.scene===sceneName).forEach(b=>{let v=saved[b.id]||{};if(q&&!b.name.toLocaleLowerCase("fr").includes(q))return;if(status==="done"&&!v.done)return;if(status==="todo"&&v.done)return;shown++;rows+=`<div class="band"><input type="checkbox" aria-label="Marquer ${b.name} comme écouté" data-check="${encodeURIComponent(b.id)}" ${v.done?"checked":""}><span class="name ${v.done?"done":""}">${b.name}</span><button class="edit-name" title="Corriger le nom" data-edit="${encodeURIComponent(b.id)}">✎</button><div class="colors">${COLORS.map(([c,label])=>`<button class="color c-${c} ${v.color===c?"active":""}" title="${label}" aria-label="${label}" data-color="${c}" data-id="${encodeURIComponent(b.id)}"></button>`).join("")}</div></div>`});if(rows)body+=`<section class="scene"><h3>${sceneName} • AJOUTS PERSONNELS</h3>${rows}</section>`});
+if(body)out+=`<div class="daytitle">${d.day}</div>${body}`});
+days.forEach(dayName=>{
+ if(day&&dayName!==day)return;
+ const extra=customBands.filter(b=>b.day===dayName&&( !scene||b.scene===scene )&&(!q||b.name.toLocaleLowerCase("fr").includes(q))&&(status==="all"||(status==="done"&&saved[b.id]?.done)||(status==="todo"&&!saved[b.id]?.done)));
+ if(!extra.length)return;
+ let grouped={};extra.forEach(b=>(grouped[b.scene]=grouped[b.scene]||[]).push(b));
+ let body="";
+ Object.entries(grouped).forEach(([sc,items])=>{let rows=items.map(b=>{let v=saved[b.id]||{};shown++;return `<div class="band"><input type="checkbox" data-check="${encodeURIComponent(b.id)}" ${v.done?"checked":""}><span class="name ${v.done?"done":""}">${b.name} <small style="color:#e9a16c">• ajouté</small></span><button class="edit-name" title="Corriger le nom" data-edit="${encodeURIComponent(b.id)}">✎</button><div class="colors">${COLORS.map(([c,label])=>`<button class="color c-${c} ${v.color===c?"active":""}" title="${label}" aria-label="${label}" data-color="${c}" data-id="${encodeURIComponent(b.id)}"></button>`).join("")}</div></div>`}).join("");body+=`<section class="scene"><h3>${sc}</h3>${rows}</section>`});
+ if(body)out+=`<div class="daytitle">${dayName}</div>${body}`;
+});
+$("list").innerHTML=out||'<div class="empty">Aucun groupe ne correspond à ta recherche.</div>';
+$("list").querySelectorAll("[data-check]").forEach(el=>el.addEventListener("change",()=>{let id=decodeURIComponent(el.dataset.check);saved[id]=saved[id]||{};saved[id].done=el.checked;save();render()}));
+$("list").querySelectorAll("[data-edit]").forEach(el=>el.addEventListener("click",()=>{const id=decodeURIComponent(el.dataset.edit);const b=getBands().find(x=>x.id===id);if(b)renameBand(id,b.name)}));
+$("list").querySelectorAll("[data-color]").forEach(el=>el.addEventListener("click",()=>{let id=decodeURIComponent(el.dataset.id);saved[id]=saved[id]||{};saved[id].color=saved[id].color===el.dataset.color?"":el.dataset.color;save();render()}));
+renderStats();
+}
+["day","scene","status","search"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",render));
+$("addBand").addEventListener("click",()=>{
+ const name=$("newBand").value.trim(),day=$("newDay").value,scene=$("newScene").value;
+ if(!name){alert("Saisis le nom du groupe.");$("newBand").focus();return;}
+ const duplicate=allBands.some(b=>b.day===day&&b.scene===scene&&b.name.toLocaleLowerCase("fr")===name.toLocaleLowerCase("fr"));
+ if(duplicate){alert("Ce groupe est déjà présent dans cette scène et cette journée.");return;}
+ customBands.push({id:"manual|"+Date.now()+"|"+Math.random().toString(36).slice(2),day,scene,name});
+ localStorage.setItem("discoHellfest2027_custom",JSON.stringify(customBands));
+ $("newBand").value="";render();alert(name+" a été ajouté à ta liste !");
+});
+
+$("reset").addEventListener("click",()=>{if(confirm("Effacer toutes les coches et toutes les couleurs ?")){saved={};save();render()}});
+render();
+</script></body></html>
