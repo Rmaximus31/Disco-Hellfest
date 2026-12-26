@@ -19,6 +19,7 @@ main{width:min(100%,1000px);margin:auto;padding:16px 14px 50px}
 .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
 select,input{width:100%;background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit;min-width:0}
 .filters input{grid-column:1/-1}
+.filterbox{position:relative;min-width:0}.filterbox details{background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--txt)}.filterbox summary{cursor:pointer;padding:11px;list-style:none;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.filterbox summary::-webkit-details-marker{display:none}.filter-options{position:absolute;top:calc(100% + 5px);left:0;right:0;z-index:8;max-height:260px;overflow:auto;background:#25252d;border:1px solid var(--line);border-radius:10px;padding:8px;box-shadow:0 8px 25px #0009}.filter-options label{display:flex;align-items:center;gap:8px;padding:7px 5px;font-size:13px}.filter-options input{width:17px;height:17px;accent-color:#f04b36;flex:none;margin:0}
 .legend{display:flex;gap:9px 14px;flex-wrap:wrap;background:var(--panel);padding:11px;border-radius:12px;margin:12px 0 16px}
 .legend span{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px}
 .dot{width:11px;height:11px;border-radius:50%;display:inline-block}
@@ -66,9 +67,9 @@ button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visi
 </header>
 <main>
   <div class="filters">
-    <select id="day"><option value="">Toutes les journées</option></select>
-    <select id="scene"><option value="">Toutes les scènes</option></select>
-    <select id="status"><option value="all">Tous les groupes</option><option value="todo">À écouter</option><option value="done">Écoutés</option></select>
+    <div class="filterbox"><details id="dayFilter"><summary id="dayLabel">Toutes les journées</summary><div class="filter-options" id="dayOptions"></div></details></div>
+    <div class="filterbox"><details id="sceneFilter"><summary id="sceneLabel">Toutes les scènes</summary><div class="filter-options" id="sceneOptions"></div></details></div>
+    <div class="filterbox"><details id="groupFilter"><summary id="groupLabel">Tous les groupes</summary><div class="filter-options" id="groupOptions"></div></details></div>
     <input id="search" type="search" placeholder="🔎 Rechercher un groupe…" aria-label="Rechercher un groupe">
   </div>
 
@@ -195,16 +196,16 @@ function bandRow(b){
 }
 function render(){
  allBands=getBands();
- const selectedDay=$("day").value,selectedScene=$("scene").value,status=$("status").value,q=$("search").value.trim().toLocaleLowerCase("fr");
+ const selectedDays=checkedValues("dayOptions"),selectedScenes=checkedValues("sceneOptions"),selectedGroups=checkedValues("groupOptions"),q=$("search").value.trim().toLocaleLowerCase("fr");
  let out="",shown=0;
  FESTIVAL_DATA.forEach(d=>{
-  if(selectedDay&&d.day!==selectedDay)return;
+  if(selectedDays.length&&!selectedDays.includes(d.day))return;
   let body="";
   d.scenes.forEach(s=>{
-   if(selectedScene&&s.name!==selectedScene)return;
+   if(selectedScenes.length&&!selectedScenes.includes(s.name))return;
    const matching=getBands().filter(b=>b.day===d.day&&b.scene===s.name)
     .filter(b=>!q||b.name.toLocaleLowerCase("fr").includes(q))
-    .filter(b=>status==="all"||(status==="done"&&saved[b.id]?.done)||(status==="todo"&&!saved[b.id]?.done));
+    .filter(b=>!selectedGroups.length||selectedGroups.includes("all")||(selectedGroups.includes("done")&&saved[b.id]?.done)||(selectedGroups.includes("todo")&&!saved[b.id]?.done));
    if(!matching.length)return;
    shown+=matching.length;
    const emblemKey={"MAINSTAGE 1":"mainstage-01","MAINSTAGE 2":"mainstage-02","WARZONE":"warzone","RIOT":"riot","VALLEY":"valley","ABYSS":"abyss","ALTAR":"altar","FORGE":"forge","TEMPLE":"temple","CRYPT":"crypt"}[s.name];
@@ -225,9 +226,17 @@ function render(){
  }));
  renderStats();
 }
-days.forEach(x=>{$("day").add(new Option(x,x));$("newDay").add(new Option(x,x));});
-scenes.forEach(x=>{$("scene").add(new Option(x,x));$("newScene").add(new Option(x,x));});
-["day","scene","status"].forEach(id=>$(id).addEventListener("change",render));
+function checkedValues(id){return [...$(id).querySelectorAll('input[type="checkbox"]:checked')].map(x=>x.value)}
+function buildMultiFilter(optionsId,labelId,items,values,allLabel){
+ const host=$(optionsId);host.innerHTML=items.map(([value,label])=>`<label><input type="checkbox" value="${value}" ${values.includes(value)?"checked":""}>${escapeHTML(label)}</label>`).join("");
+ const update=()=>{const selected=checkedValues(optionsId);$(labelId).textContent=selected.length===0||selected.includes("all")?allLabel:selected.length===1?items.find(x=>x[0]===selected[0])?.[1]:selected.length+" sélectionnés";render();};
+ host.querySelectorAll("input").forEach(el=>el.addEventListener("change",update));update();
+}
+buildMultiFilter("dayOptions","dayLabel",days.map(x=>[x,x]),[],"Toutes les journées");
+buildMultiFilter("sceneOptions","sceneLabel",scenes.map(x=>[x,x]),[],"Toutes les scènes");
+buildMultiFilter("groupOptions","groupLabel",[["all","Tous les groupes"],["todo","À écouter"],["done","Écoutés"]],["all"],"Tous les groupes");
+days.forEach(x=>$("newDay").add(new Option(x,x)));
+scenes.forEach(x=>$("newScene").add(new Option(x,x)));
 $("search").addEventListener("input",render);
 $("addBand").addEventListener("click",()=>{
  const name=$("newBand").value.trim(),day=$("newDay").value,scene=$("newScene").value;
