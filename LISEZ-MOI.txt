@@ -1,8 +1,10 @@
-DISCO HELLFEST 2027 — VERSION 308 GROUPES
+DISCO HELLFEST – VERSION CORRIGÉE
 
-La version contient 308 entrées réparties sur les 4 jours et les 10 scènes, en combinant les groupes déjà présents dans la version précédente et les têtes d'affiche retranscrites depuis les 5 images fournies dans la conversation.
+- Remplacements demandés : Cradle of Filth, Lorna Shore, Killswitch Engage, Ensiferum, Venom et Belphegor.
+- Les logos sont recherchés automatiquement sur Wikimedia Commons au chargement des groupes visibles.
+- Si aucun logo n'est trouvé, les initiales du groupe restent affichées.
+- Les coches, couleurs, corrections et ajouts manuels restent sauvegardés avec les mêmes clés localStorage que la version précédente.
 
-Quelques logos très stylisés ont une lecture incertaine (notamment Wormrot, Acheron et Batushka) : vérifie ces orthographes sur l'affiche originale si besoin.
+Installation : remplacer index.html dans le dépôt GitHub par celui de ce dossier, puis valider avec Commit changes.
 
-Installation : remplace l'ancien index.html de ton dépôt GitHub par celui-ci.
-Les clés localStorage d'origine sont conservées pour retrouver coches, couleurs, corrections de noms et ajouts manuels sur le même navigateur.
+Remarque : la recherche automatique dépend de Wikimedia Commons et d'une connexion internet ; elle ne garantit pas un logo officiel pour chaque groupe.
