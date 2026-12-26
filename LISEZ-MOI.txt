@@ -1,0 +1,14 @@
+DISCO HELLFEST — VERSION RESPONSIVE
+
+1. Décompressez le ZIP.
+2. Ouvrez le dossier et lancez index.html dans votre navigateur.
+3. Pour mettre à jour GitHub Pages, remplacez l'ancien index.html par celui-ci.
+
+Modifications :
+- Interface adaptée aux téléphones, tablettes et ordinateurs.
+- L'ajout manuel est replié par défaut : seul le bouton + est visible.
+- Un clic sur + ouvre/ferme le formulaire.
+- Conservation des clés localStorage utilisées par l'ancienne version pour les coches,
+  les couleurs, les noms corrigés et les groupes ajoutés manuellement.
+
+Note : les données de suivi sont enregistrées dans le navigateur et l'appareil utilisés.
