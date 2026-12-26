@@ -185,7 +185,6 @@ function bandRow(b){
  const v=saved[b.id]||{};
  return `<div class="band">
   <input type="checkbox" aria-label="Marquer ${escapeHTML(b.name)} comme écouté" data-check="${encodeURIComponent(b.id)}" ${v.done?"checked":""}>
-  <span class="logo-fallback" data-logo="${escapeHTML(b.name)}">${escapeHTML(b.name.split(/\\s+/).map(x=>x[0]||"").join("").slice(0,4))}</span>
   <span class="name ${v.done?"done":""}">${escapeHTML(b.name)}${b.custom?' <small style="color:#e9a16c">• ajouté</small>':""}</span>
   <button class="edit-name" title="Corriger le nom" aria-label="Corriger ${escapeHTML(b.name)}" data-edit="${encodeURIComponent(b.id)}">✎</button>
   <div class="colors">${COLORS.map(([c,label])=>`<button type="button" class="color c-${c} ${v.color===c?"active":""}" title="${label}" aria-label="${label}" data-color="${c}" data-id="${encodeURIComponent(b.id)}"></button>`).join("")}</div>
