@@ -9,13 +9,18 @@
 :root{--bg:#111114;--panel:#1c1c22;--panel2:#25252d;--txt:#f5f5f6;--muted:#a5a5b0;--line:#34343e;--accent:#f04b36}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
-header{padding:22px 17px 15px;background:linear-gradient(140deg,#281b1b,#15151a 65%);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-h1{font-size:clamp(21px,4vw,29px);letter-spacing:1px;margin:0;font-weight:900}
-header p{margin:3px 0 15px;color:var(--muted);font-size:11px;letter-spacing:2px}
+header{padding:18px clamp(14px,3vw,38px) 15px;background:radial-gradient(ellipse at 72% 5%,#64151b 0%,#261014 35%,#101014 75%);border-bottom:1px solid #3c2429;position:relative;z-index:5;overflow:hidden}
+header:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 18px,#ffffff05 19px 20px);pointer-events:none}
+.brand{display:flex;align-items:center;gap:18px;position:relative;margin-bottom:17px}
+.brand-mark{font-size:clamp(42px,6vw,66px);line-height:1;color:#ed2637;filter:drop-shadow(0 0 12px #e21d3155);transform:rotate(-8deg);flex:none}
+.brand-divider{height:58px;width:2px;background:linear-gradient(transparent,#ddd,transparent);flex:none}
+h1{font-size:clamp(25px,4.2vw,42px);letter-spacing:1px;margin:0;font-weight:950;font-style:italic;text-transform:uppercase;line-height:1.05}
+h1 .disco{color:#f4f1f2}h1 .hell{color:#ed2637}
+header p{margin:6px 0 0;color:#c4b9bd;font-size:11px;letter-spacing:2px}
 .stats{display:flex;justify-content:space-between;gap:12px;font-size:13px;margin-bottom:8px}
 .track{height:8px;border-radius:20px;background:#383840;overflow:hidden}
 .fill{height:100%;width:0;background:#16a36a;transition:width .2s}
-main{width:min(100%,1000px);margin:auto;padding:16px 14px 50px}
+main{width:min(100%,1320px);margin:auto;padding:18px 14px 50px}
 .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
 select,input{width:100%;background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit;min-width:0}
 .filters input{grid-column:1/-1}
@@ -23,10 +28,10 @@ select,input{width:100%;background:var(--panel);color:var(--txt);border:1px soli
 .legend{display:flex;gap:9px 14px;flex-wrap:wrap;background:var(--panel);padding:11px;border-radius:12px;margin:12px 0 16px}
 .legend span{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px}
 .dot{width:11px;height:11px;border-radius:50%;display:inline-block}
-.daytitle{font-size:clamp(18px,3vw,21px);font-weight:850;margin:24px 0 9px}
-.scene{background:var(--panel);border:1px solid var(--line);border-radius:13px;margin:9px 0;overflow:hidden}
-.scene h3{margin:0;padding:8px 13px;background:var(--panel2);font-size:12px;letter-spacing:1.3px;color:#e7e7ec} .scene-title{display:flex;align-items:center;gap:10px;min-height:54px}
-.scene-title img{width:38px;height:38px;object-fit:contain;flex:none;border-radius:50%;filter:drop-shadow(0 1px 3px #0008)}
+.daytitle{font-size:clamp(20px,3vw,26px);font-weight:900;margin:28px 0 11px;border-left:7px solid #ed2637;padding-left:13px}
+.scene{background:linear-gradient(145deg,#1b1b22,#111115);border:1px solid #38343d;border-radius:15px;margin:10px 0;overflow:hidden;box-shadow:0 8px 24px #0005}
+.scene h3{margin:0;padding:8px 16px;background:linear-gradient(100deg,#29272f,#1c1b22);font-size:13px;letter-spacing:1.5px;color:#e7e7ec} .scene-title{display:flex;align-items:center;gap:10px;min-height:54px}
+.scene-title img{width:42px;height:42px;object-fit:contain;flex:none;border-radius:50%;filter:grayscale(1) brightness(1.35) contrast(.9) drop-shadow(0 1px 3px #0008)}
 .scene-title span{display:block}
 
 .band{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid #303039;min-height:49px}
@@ -53,15 +58,19 @@ button.reset{background:transparent;color:var(--muted);border:1px solid var(--li
 .addgrid input{grid-column:1/-1}
 .addbtn{background:var(--accent);border:0;color:white;border-radius:10px;padding:12px 14px;font-weight:800;width:100%;margin-top:8px;cursor:pointer}
 button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #f04b36;outline-offset:2px}
-@media(min-width:700px){main{padding:22px 24px 55px}.filters{grid-template-columns:repeat(4,minmax(0,1fr))}.filters input{grid-column:auto}.scene{margin:11px 0}.band{padding:11px 15px}}
+@media(min-width:700px){main{padding:24px 30px 55px}.filters{grid-template-columns:repeat(4,minmax(0,1fr))}.filters input{grid-column:auto}.scene{margin:11px 0}.band{padding:11px 15px}}
 @media(max-width:420px){header{padding:17px 13px 13px}.filters{grid-template-columns:1fr 1fr}.band{gap:7px;padding:9px 8px}.name{font-size:13px}.colors{gap:4px}.color{width:20px;height:20px}.edit-name{padding:5px 6px}.legend{gap:8px 10px}.legend span{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header>
-  <h1>🤘 DISCO HELLFEST</h1>
-  <p>TON CARNET D'ÉCOUTE • ÉDITION 2027 • 308 GROUPES</p>
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">🤘</div>
+    <div class="brand-divider" aria-hidden="true"></div>
+    <div><h1><span class="disco">DISCO</span> <span class="hell">HELLFEST</span></h1>
+    <p>TON CARNET D'ÉCOUTE • ÉDITION 2027 • 308 GROUPES</p></div>
+  </div>
   <div class="stats"><strong id="progress">0 / 0 écoutés</strong><span id="percent">0 %</span></div>
   <div class="track"><div class="fill" id="fill"></div></div>
 </header>
