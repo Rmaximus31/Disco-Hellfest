@@ -1,10 +1,11 @@
-DISCO HELLFEST – VERSION CORRIGÉE
+DISCO HELLFEST – VERSION AVEC RECHERCHE DE LOGOS
 
-- Remplacements demandés : Cradle of Filth, Lorna Shore, Killswitch Engage, Ensiferum, Venom et Belphegor.
-- Les logos sont recherchés automatiquement sur Wikimedia Commons au chargement des groupes visibles.
-- Si aucun logo n'est trouvé, les initiales du groupe restent affichées.
-- Les coches, couleurs, corrections et ajouts manuels restent sauvegardés avec les mêmes clés localStorage que la version précédente.
+Installation :
+1. Remplace le fichier index.html de ton dépôt GitHub par celui-ci.
+2. Valide avec Commit changes.
+3. Recharge le site (Ctrl+F5).
 
-Installation : remplacer index.html dans le dépôt GitHub par celui de ce dossier, puis valider avec Commit changes.
-
-Remarque : la recherche automatique dépend de Wikimedia Commons et d'une connexion internet ; elle ne garantit pas un logo officiel pour chaque groupe.
+La liste des groupes, leurs jours et leurs scènes sont conservés, avec uniquement les six corrections demandées.
+Les logos sont recherchés automatiquement sur Wikimedia Commons lorsque les groupes apparaissent à l'écran.
+Certains groupes n'ont pas forcément de logo disponible dans Commons ; dans ce cas, les initiales restent affichées.
+Les coches, couleurs, corrections de noms et groupes ajoutés gardent les mêmes clés de sauvegarde locale.
