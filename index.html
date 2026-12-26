@@ -27,8 +27,6 @@ select,input{width:100%;background:var(--panel);color:var(--txt);border:1px soli
 .scene h3{margin:0;padding:12px 13px;background:var(--panel2);font-size:12px;letter-spacing:1.3px;color:#e7e7ec}
 .band{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid #303039;min-height:49px}
 .band input[type=checkbox]{width:20px;height:20px;accent-color:#16a36a;flex:none;margin:0}
-.band-logo{width:74px;height:34px;object-fit:contain;flex:none;display:block;background:#fff;border-radius:5px;padding:2px}
-.logo-fallback{width:74px;height:34px;flex:none;display:flex;align-items:center;justify-content:center;background:#303039;border:1px solid #454550;border-radius:5px;color:#d7d7df;font-size:11px;font-weight:900;letter-spacing:.5px;text-align:center;padding:2px;overflow:hidden}
 .name{flex:1;min-width:0;font-weight:600;font-size:14px;overflow-wrap:anywhere}
 .name.done{color:#85858f}
 .edit-name{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:7px;padding:6px 8px;font-size:13px;cursor:pointer;flex:none}
@@ -52,7 +50,7 @@ button.reset{background:transparent;color:var(--muted);border:1px solid var(--li
 .addbtn{background:var(--accent);border:0;color:white;border-radius:10px;padding:12px 14px;font-weight:800;width:100%;margin-top:8px;cursor:pointer}
 button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #f04b36;outline-offset:2px}
 @media(min-width:700px){main{padding:22px 24px 55px}.filters{grid-template-columns:repeat(4,minmax(0,1fr))}.filters input{grid-column:auto}.scene{margin:11px 0}.band{padding:11px 15px}}
-@media(max-width:420px){header{padding:17px 13px 13px}.filters{grid-template-columns:1fr 1fr}.band{gap:7px;padding:9px 8px}.name{font-size:13px}.band-logo,.logo-fallback{width:58px;height:30px}.colors{gap:4px}.color{width:20px;height:20px}.edit-name{padding:5px 6px}.legend{gap:8px 10px}.legend span{font-size:11px}}
+@media(max-width:420px){header{padding:17px 13px 13px}.filters{grid-template-columns:1fr 1fr}.band{gap:7px;padding:9px 8px}.name{font-size:13px}.colors{gap:4px}.color{width:20px;height:20px}.edit-name{padding:5px 6px}.legend{gap:8px 10px}.legend span{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
@@ -92,7 +90,7 @@ button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visi
   </div>
   <div id="list"></div>
   <button class="reset" id="reset">Réinitialiser toutes mes coches et couleurs</button>
-  <footer>Programmation retranscrite à partir des 5 affiches fournies : 308 entrées, 4 journées et 10 scènes.<br>Les logos sont recherchés sur Wikimedia Commons ; si aucun logo exploitable n’est trouvé, les initiales restent affichées.<br>Les coches et les couleurs sont sauvegardées automatiquement sur cet appareil.</footer>
+  <footer>Programmation retranscrite à partir des 5 affiches fournies : 308 entrées, 4 journées et 10 scènes.<br>Les coches et les couleurs sont sauvegardées automatiquement sur cet appareil.</footer>
 </main>
 
 <script>
@@ -193,56 +191,6 @@ function bandRow(b){
   <div class="colors">${COLORS.map(([c,label])=>`<button type="button" class="color c-${c} ${v.color===c?"active":""}" title="${label}" aria-label="${label}" data-color="${c}" data-id="${encodeURIComponent(b.id)}"></button>`).join("")}</div>
  </div>`;
 }
-// Recherche les logos sur Wikimedia Commons à la demande (uniquement pour les lignes affichées).
-// Les images sont chargées paresseusement pour éviter de lancer des centaines de requêtes d'un coup.
-const logoCache = new Map();
-const logoObserver = new IntersectionObserver(entries => {
- entries.forEach(entry => {
-  if(!entry.isIntersecting)return;
-  const el=entry.target;logoObserver.unobserve(el);
-  loadBandLogo(el);
- });
-},{rootMargin:"180px"});
-async function loadBandLogo(el){
- const bandName=el.dataset.logo;
- if(!bandName)return;
- if(logoCache.has(bandName)){
-  const cached=logoCache.get(bandName);
-  if(cached)showBandLogo(el,cached);
-  return;
- }
- logoCache.set(bandName,null);
- try{
-  const query=encodeURIComponent(`filetype:bitmap "${bandName}" logo`);
-  const endpoint=`https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${query}&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url&iiurlwidth=240&format=json&origin=*`;
-  const response=await fetch(endpoint);
-  if(!response.ok)throw new Error("Wikimedia indisponible");
-  const data=await response.json();
-  const pages=Object.values(data.query?.pages||{});
-  // Priorité aux fichiers dont le titre mentionne explicitement le nom du groupe et logo.
-  pages.sort((a,b)=>{
-   const score=p=>{const t=(p.title||"").toLowerCase();return (t.includes(bandName.toLowerCase())?3:0)+(t.includes("logo")?4:0)};
-   return score(b)-score(a);
-  });
-  const image=pages.find(p=>p.imageinfo?.[0]?.thumburl||p.imageinfo?.[0]?.url);
-  const url=image?.imageinfo?.[0]?.thumburl||image?.imageinfo?.[0]?.url;
-  if(url){logoCache.set(bandName,url);showBandLogo(el,url);}
- }catch(e){/* Le fallback avec les initiales reste visible. */}
-}
-function showBandLogo(el,url){
- const img=document.createElement("img");
- img.className="band-logo";img.alt="Logo "+el.dataset.logo;img.loading="lazy";
- img.src=url;img.onerror=()=>{img.replaceWith(makeLogoFallback(el.dataset.logo));};
- el.replaceWith(img);
-}
-function makeLogoFallback(name){
- const span=document.createElement("span");span.className="logo-fallback";
- span.textContent=name.split(/\s+/).map(x=>x[0]||"").join("").slice(0,4);return span;
-}
-function observeBandLogos(){
- document.querySelectorAll("#list [data-logo]").forEach(el=>logoObserver.observe(el));
-}
-
 function render(){
  allBands=getBands();
  const selectedDay=$("day").value,selectedScene=$("scene").value,status=$("status").value,q=$("search").value.trim().toLocaleLowerCase("fr");
@@ -262,7 +210,6 @@ function render(){
   if(body)out+=`<div class="daytitle">${escapeHTML(d.day)}</div>${body}`;
  });
  $("list").innerHTML=out||'<div class="empty">Aucun groupe ne correspond à ta recherche.</div>';
- observeBandLogos();
  $("list").querySelectorAll("[data-check]").forEach(el=>el.addEventListener("change",()=>{
   const id=decodeURIComponent(el.dataset.check);saved[id]=saved[id]||{};saved[id].done=el.checked;save();render();
  }));
