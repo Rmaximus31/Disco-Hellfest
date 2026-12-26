@@ -24,7 +24,10 @@ select,input{width:100%;background:var(--panel);color:var(--txt);border:1px soli
 .dot{width:11px;height:11px;border-radius:50%;display:inline-block}
 .daytitle{font-size:clamp(18px,3vw,21px);font-weight:850;margin:24px 0 9px}
 .scene{background:var(--panel);border:1px solid var(--line);border-radius:13px;margin:9px 0;overflow:hidden}
-.scene h3{margin:0;padding:12px 13px;background:var(--panel2);font-size:12px;letter-spacing:1.3px;color:#e7e7ec}
+.scene h3{margin:0;padding:8px 13px;background:var(--panel2);font-size:12px;letter-spacing:1.3px;color:#e7e7ec} .scene-title{display:flex;align-items:center;gap:10px;min-height:54px}
+.scene-title img{width:38px;height:38px;object-fit:contain;flex:none;border-radius:50%;filter:drop-shadow(0 1px 3px #0008)}
+.scene-title span{display:block}
+
 .band{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid #303039;min-height:49px}
 .band input[type=checkbox]{width:20px;height:20px;accent-color:#16a36a;flex:none;margin:0}
 .name{flex:1;min-width:0;font-weight:600;font-size:14px;overflow-wrap:anywhere}
@@ -204,7 +207,10 @@ function render(){
     .filter(b=>status==="all"||(status==="done"&&saved[b.id]?.done)||(status==="todo"&&!saved[b.id]?.done));
    if(!matching.length)return;
    shown+=matching.length;
-   body+=`<section class="scene"><h3>${escapeHTML(s.name)}</h3>${matching.map(bandRow).join("")}</section>`;
+   const emblemKey={"MAINSTAGE 1":"mainstage-01","MAINSTAGE 2":"mainstage-02","WARZONE":"warzone","RIOT":"riot","VALLEY":"valley","ABYSS":"abyss","ALTAR":"altar","FORGE":"forge","TEMPLE":"temple","CRYPT":"crypt"}[s.name];
+   const officialFile={"mainstage-01":"mainstage-1","mainstage-02":"mainstage-2"}[emblemKey]||emblemKey;
+   const officialUrl=`https://tickets.hellfest.fr/static/img/scenes/${officialFile}.png`;
+   body+=`<section class="scene"><h3 class="scene-title"><img src="${officialUrl}" onerror="this.onerror=null;this.src='assets/scenes/${emblemKey}.png'" alt="" loading="lazy"><span>${escapeHTML(s.name)}</span></h3>${matching.map(bandRow).join("")}</section>`;
   });
   if(body)out+=`<div class="daytitle">${escapeHTML(d.day)}</div>${body}`;
  });

@@ -1,11 +1,16 @@
-DISCO HELLFEST – VERSION AVEC RECHERCHE DE LOGOS
+DISCO HELLFEST - EMBLEMES DES SCENES
 
-Installation :
-1. Remplace le fichier index.html de ton dépôt GitHub par celui-ci.
-2. Valide avec Commit changes.
-3. Recharge le site (Ctrl+F5).
+Cette version tente d'abord de charger les emblèmes PNG depuis le serveur de la billetterie officielle Hellfest :
+https://tickets.hellfest.fr/static/img/scenes/
 
-La liste des groupes, leurs jours et leurs scènes sont conservés, avec uniquement les six corrections demandées.
-Les logos sont recherchés automatiquement sur Wikimedia Commons lorsque les groupes apparaissent à l'écran.
-Certains groupes n'ont pas forcément de logo disponible dans Commons ; dans ce cas, les initiales restent affichées.
-Les coches, couleurs, corrections de noms et groupes ajoutés gardent les mêmes clés de sauvegarde locale.
+Si un fichier distant ne répond pas, l'application affiche automatiquement le recadrage local fourni en secours dans assets/scenes/.
+
+IMPORTANT :
+- Les 308 entrées, les 4 journées et les 10 scènes sont conservées.
+- Aucun groupe, ordre, scène ou journée n'a été modifié.
+- Les logos des groupes et leurs initiales ne sont pas ajoutés.
+- Les clés localStorage sont conservées pour garder les données déjà enregistrées.
+
+Les fichiers distants sont appelés par le navigateur ; leur disponibilité n'a pas pu être vérifiée depuis l'environnement de fabrication du ZIP. Les recadrages locaux assurent donc un affichage de secours.
+
+Installation GitHub Pages : remplacer le dossier Disco-Hellfest actuel par le contenu de ce ZIP, en conservant assets/scenes à côté de index.html.
