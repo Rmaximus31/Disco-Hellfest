@@ -1,14 +1,9 @@
-DISCO HELLFEST — VERSION RESPONSIVE
+DISCO HELLFEST 2027 — VERSION AVEC LA PROGRAMMATION OFFICIELLE
 
-1. Décompressez le ZIP.
-2. Ouvrez le dossier et lancez index.html dans votre navigateur.
-3. Pour mettre à jour GitHub Pages, remplacez l'ancien index.html par celui-ci.
+Cette version contient 220 noms répartis sur 4 jours et 10 scènes, repris de la page officielle du Hellfest consultée le 26/12/2026 :
+https://hellfest.fr/line-up/
 
-Modifications :
-- Interface adaptée aux téléphones, tablettes et ordinateurs.
-- L'ajout manuel est replié par défaut : seul le bouton + est visible.
-- Un clic sur + ouvre/ferme le formulaire.
-- Conservation des clés localStorage utilisées par l'ancienne version pour les coches,
-  les couleurs, les noms corrigés et les groupes ajoutés manuellement.
+IMPORTANT : la page officielle consultée affiche 220 noms. Certains articles évoquent 308 groupes, mais ce total n'est pas vérifiable dans la liste officielle actuellement publiée. Aucun nom supplémentaire n'a été inventé.
 
-Note : les données de suivi sont enregistrées dans le navigateur et l'appareil utilisés.
+INSTALLATION : remplace l'ancien fichier index.html de ton dépôt GitHub par celui-ci.
+Les clés de sauvegarde localStorage sont conservées : les groupes cochés, couleurs, corrections de noms et ajouts manuels restent reconnus dans le même navigateur.
