@@ -1,9 +1,8 @@
-DISCO HELLFEST 2027 — VERSION AVEC LA PROGRAMMATION OFFICIELLE
+DISCO HELLFEST 2027 — VERSION 308 GROUPES
 
-Cette version contient 220 noms répartis sur 4 jours et 10 scènes, repris de la page officielle du Hellfest consultée le 26/12/2026 :
-https://hellfest.fr/line-up/
+La version contient 308 entrées réparties sur les 4 jours et les 10 scènes, en combinant les groupes déjà présents dans la version précédente et les têtes d'affiche retranscrites depuis les 5 images fournies dans la conversation.
 
-IMPORTANT : la page officielle consultée affiche 220 noms. Certains articles évoquent 308 groupes, mais ce total n'est pas vérifiable dans la liste officielle actuellement publiée. Aucun nom supplémentaire n'a été inventé.
+Quelques logos très stylisés ont une lecture incertaine (notamment Wormrot, Acheron et Batushka) : vérifie ces orthographes sur l'affiche originale si besoin.
 
-INSTALLATION : remplace l'ancien fichier index.html de ton dépôt GitHub par celui-ci.
-Les clés de sauvegarde localStorage sont conservées : les groupes cochés, couleurs, corrections de noms et ajouts manuels restent reconnus dans le même navigateur.
+Installation : remplace l'ancien index.html de ton dépôt GitHub par celui-ci.
+Les clés localStorage d'origine sont conservées pour retrouver coches, couleurs, corrections de noms et ajouts manuels sur le même navigateur.
