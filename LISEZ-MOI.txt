@@ -1,18 +1,6 @@
-DISCO HELLFEST 2027 — VERSION DESIGN REFERENCE
+DISCO HELLFEST 2027
 
-Cette version reprend la direction visuelle de la maquette choisie :
-- bannière de concert rouge et noire avec main rock et titre DISCO HELLFEST ;
-- progression sous la bannière ;
-- filtres multi-sélection (journées, scènes, groupes) et recherche ;
-- bandeau d'appréciations ;
-- titres de journées soulignés d'un trait rouge ;
-- cartes de scènes anthracite avec emblèmes gris ;
-- lignes de groupes avec coche, édition du nom et quatre couleurs.
+Décompresse ce dossier et ouvre index.html, ou publie le contenu du dossier Disco-Hellfest sur GitHub Pages.
 
-Le dossier assets doit rester à côté de index.html.
-Les données locales utilisent les mêmes clés de stockage qu'avant :
-- discoHellfest2027_v1
-- discoHellfest2027_custom
-- discoHellfest2027_name_edits
-
-Programmation : 308 entrées, 40 blocs journée/scène, 4 journées et 10 scènes.
+Les groupes ajoutés manuellement peuvent désormais être supprimés avec le bouton × situé à côté du crayon. Une confirmation est demandée avant la suppression.
+Les coches, couleurs, corrections de noms et groupes ajoutés sont enregistrés dans le stockage local du navigateur.
